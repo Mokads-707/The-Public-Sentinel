@@ -42,7 +42,7 @@ jobs:
           ignore-unfixed: true
           skip-dirs: node_modules,ui/node_modules,target,src-tauri/target,site,_backup_before_sync
       - name: Save the Trivy report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: trivy-sarif
           path: trivy.sarif
@@ -67,7 +67,7 @@ jobs:
         run: |
           ./target/release/sentinel code . --format sarif --output sentinel-code.sarif
       - name: Save the Sentinel review report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: sentinel-code-sarif
           path: sentinel-code.sarif
