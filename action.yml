@@ -1,0 +1,106 @@
+# Scan with Sentinel in CI.
+#
+# Builds the Sentinel engine from source and runs a headless scan against one
+# target, writing SARIF for GitHub's code-scanning UI. The action never widens
+# scope: only `target` (and optionally `scope`) is tested.
+#
+# Usage in a workflow:
+#
+#   - uses: <owner>/sentinel@main
+#     with:
+#       target: https://staging.example.com/search?q=1
+#       fail-on: medium
+#       proven-only: true
+#
+# Only scan systems you own or are authorised to test.
+
+name: 'Sentinel scan'
+description: 'Run a Sentinel headless scan and upload SARIF results'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  target:
+    description: 'Full URL to scan, e.g. https://staging.example.com/search?q=1'
+    required: true
+  scope:
+    description: 'Host that bounds every request (and its subdomains). Defaults to the target host.'
+    required: false
+  passive-only:
+    description: "'true' reads responses and sends no test payloads."
+    required: false
+    default: 'false'
+  format:
+    description: 'Output format: sarif, json or text'
+    required: false
+    default: 'sarif'
+  output:
+    description: 'File to write the report to (also printed to the log).'
+    required: false
+    default: 'sentinel-report.sarif'
+  fail-on:
+    description: 'Exit code 2 when a finding at or above this severity exists: none, low, medium, high, critical'
+    required: false
+    default: 'none'
+  proven-only:
+    description: "With fail-on: count only findings the verification gate confirmed."
+    required: false
+    default: 'false'
+  insecure:
+    description: "Accept a self-signed certificate (a staging server or a lab). Off by default."
+    required: false
+    default: 'false'
+  upload-sarif:
+    description: "Upload the SARIF file to GitHub code scanning. Needs security-events:write."
+    required: false
+    default: 'false'
+
+outputs:
+  report:
+    description: 'Path of the written report'
+    value: ${{ inputs.output }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+
+    - name: Cache cargo
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry
+          ~/.cargo/git
+          target
+        key: sentinel-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+
+    - name: Build the Sentinel CLI
+      shell: bash
+      run: cargo build --release --bin sentinel
+
+    - name: Run the scan
+      id: scan
+      shell: bash
+      run: |
+        ARGS=(--target "${{ inputs.target }}" --format "${{ inputs.format }}" --output "${{ inputs.output }}")
+        if [ -n "${{ inputs.scope }}" ]; then ARGS+=(--scope "${{ inputs.scope }}"); fi
+        if [ "${{ inputs.passive-only }}" = "true" ]; then ARGS+=(--passive-only); fi
+        if [ "${{ inputs.proven-only }}" = "true" ]; then ARGS+=(--proven-only); fi
+        if [ "${{ inputs.insecure }}" = "true" ]; then ARGS+=(--insecure); fi
+        set +e
+        ./target/release/sentinel scan "${ARGS[@]}" --fail-on "${{ inputs.fail-on }}"
+        code=$?
+        set -e
+        cat "${{ inputs.output }}" || true
+        # 2 means "findings at or above --fail-on": that is a completed scan,
+        # not a broken one. Surface it as an output and let the caller decide.
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+        test "$code" -eq 0 -o "$code" -eq 2
+
+    - name: Upload SARIF
+      if: inputs.upload-sarif == 'true' && inputs.format == 'sarif'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.output }}

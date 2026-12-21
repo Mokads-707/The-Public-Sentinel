@@ -1,0 +1,11 @@
+# Sentinel's own repo: reviewed exclusions.
+# Detection source, its methodology tables, and token-shaped test fixtures.
+codereview.rs
+secrets.rs
+scanner/rules/passive/content.rs
+scanner/rules/active/xss/techniques/dom.rs
+scanner/dom_xss.rs
+methodology/wstg.rs
+scanner/rules/active/info_disclosure/rule.rs:184
+# main.rs:197 is by design: the --insecure opt-in for staging targets.
+main.rs:197

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel, findings you can defend</title>
+<meta name="description" content="Sentinel tests your apps and reports only the security issues it can prove, with the evidence your team needs to fix them.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/icons/regular/style.css">
+<link rel="stylesheet" href="assets/icons/fill/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Sentinel home">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4A25.39 25.39 0 0 1 24 44A25.39 25.39 0 0 1 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4"/><circle class="core" cx="24" cy="24" r="4"/></svg>
+    Sentinel
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#verification">How it works</a>
+    <a href="#precision">Accuracy</a>
+    <a href="#platform">Workflow</a>
+    <a href="#scope">Safety</a>
+  </nav>
+  <div class="nav-end">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><i class="ph ph-sun" aria-hidden="true"></i></button>
+    <a class="btn btn-acc btn-sm" href="#verification">See how it works</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <canvas class="lattice" data-lattice="hero" aria-hidden="true"></canvas>
+    <div class="container">
+      <div>
+        <h1 id="hero-title">
+          <span class="line"><span>Findings you</span></span>
+          <span class="line"><span>can <span class="accent">defend.</span></span></span>
+        </h1>
+        <p class="sub fade-up">Sentinel tests your apps and reports only what it can prove, with the evidence your team needs to fix it.</p>
+        <div class="ctas">
+          <a class="btn btn-acc" href="#verification">See how it works<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a class="tlink" href="#scope">How we keep testing safe<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="hero-mark">
+        <svg class="vigil" viewBox="0 0 200 200" role="img" aria-label="Sentinel logo">
+          <defs>
+            <linearGradient id="vgStroke" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F6E6FF"/><stop offset="0.28" stop-color="#D06BF7"/><stop offset="0.62" stop-color="#7A3CF0"/><stop offset="1" stop-color="#3B1FB0"/></linearGradient>
+            <radialGradient id="vgHalo"><stop offset="0" stop-color="#D06BF7" stop-opacity=".34"/><stop offset=".55" stop-color="#7A3CF0" stop-opacity=".10"/><stop offset="1" stop-color="#7A3CF0" stop-opacity="0"/></radialGradient>
+            <radialGradient id="vgCore"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#F0C8FF" stop-opacity=".85"/><stop offset="1" stop-color="#D06BF7" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="98" fill="url(#vgHalo)"/>
+          <path class="vigil-lens" d="M100 16.67A105.79 105.79 0 0 1 100 183.33A105.79 105.79 0 0 1 100 16.67Z" stroke="url(#vgStroke)" stroke-width="7"/>
+          <circle class="vigil-glow" cx="100" cy="100" r="30" fill="url(#vgCore)"/>
+          <circle class="vigil-core" cx="100" cy="100" r="11"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product screenshot -->
+  <section class="shot-sec" aria-label="Product">
+    <div class="shot-wrap" data-progress="shot">
+      <figure class="shot shot-fig">
+        <img src="assets/app-findings.png" width="2880" height="1800" loading="lazy"
+             alt="The Sentinel app showing a list of security issues sorted by how well each one is proven, with one critical issue open and its verdict at the top.">
+      </figure>
+      <p class="shot-cap"><strong>One clear verdict per issue.</strong> What was tested, what happened, and why it matters.</p>
+    </div>
+  </section>
+
+  <!-- Verification gate -->
+  <section class="gate" id="verification" aria-labelledby="gate-title">
+    <div class="container gate-intro reveal">
+      <h2 class="h2" id="gate-title">Nine checks before every alert.</h2>
+      <p class="lead">If an issue cannot pass them, it is never reported as fact.</p>
+    </div>
+
+    <div class="gate-seq" data-progress="gate">
+      <div class="gate-pin">
+        <div class="container gate-grid">
+          <div>
+            <div class="qstack">
+              <h3 class="qbig is-active">How does the app normally behave?</h3>
+              <h3 class="qbig" aria-hidden="true">What changed when we tested it?</h3>
+              <h3 class="qbig" aria-hidden="true">Why is that change a risk?</h3>
+              <h3 class="qbig" aria-hidden="true">Does it happen every time?</h3>
+              <h3 class="qbig" aria-hidden="true">Does a second test agree?</h3>
+              <h3 class="qbig" aria-hidden="true">Could it be harmless?</h3>
+              <h3 class="qbig" aria-hidden="true">What is the proof?</h3>
+              <h3 class="qbig" aria-hidden="true">How sure are we?</h3>
+              <h3 class="qbig" aria-hidden="true">Can your team see it too?</h3>
+            </div>
+            <div class="rail">
+              <div class="rail-track"><div class="rail-fill"></div></div>
+              <ol class="rail-ticks" aria-label="Jump to a check">
+                <li><button class="tick" type="button" aria-label="Check 1, normal behaviour">1</button></li>
+                <li><button class="tick" type="button" aria-label="Check 2, what changed">2</button></li>
+                <li><button class="tick" type="button" aria-label="Check 3, why it is a risk">3</button></li>
+                <li><button class="tick" type="button" aria-label="Check 4, does it happen every time">4</button></li>
+                <li><button class="tick" type="button" aria-label="Check 5, does a second test agree">5</button></li>
+                <li><button class="tick" type="button" aria-label="Check 6, could it be harmless">6</button></li>
+                <li><button class="tick" type="button" aria-label="Check 7, the proof">7</button></li>
+                <li><button class="tick" type="button" aria-label="Check 8, how sure we are">8</button></li>
+                <li><button class="tick" type="button" aria-label="Check 9, can your team see it">9</button></li>
+              </ol>
+            </div>
+            <p class="gate-count sr-only" aria-live="polite">Check <b data-count>1</b> of 9</p>
+            <button class="btn btn-acc btn-sm gate-next" type="button" data-gate-next>Next check<i class="ph ph-arrow-right" aria-hidden="true"></i></button>
+          </div>
+
+          <article class="finding" aria-label="Example issue moving through the nine checks">
+            <div class="finding-top">
+              <p class="finding-path">shop.example, order history page</p>
+              <h3 class="finding-title">Other customers' orders could be read</h3>
+              <div class="finding-meta">
+                <span class="sev">Critical</span>
+                <span class="status"><span class="morph" data-state="potential" aria-hidden="true"><i class="ph ph-circle-dashed m-potential"></i><i class="ph-fill ph-circle-half m-detected"></i><i class="ph-fill ph-seal-check m-confirmed"></i></span><span data-status-label>Unproven</span></span>
+                <span><span class="meta-k">Certainty</span><span data-confidence>Not yet known</span></span>
+              </div>
+            </div>
+            <div class="evs">
+              <div class="ev is-active" data-ev>
+                <p class="ev-a">We load the page three times without changing anything. It behaves the same each time.</p>
+                <dl class="facts"><div><dt>Normal page</dt><dd>Order 1042 shown</dd></div><div><dt>Same result</dt><dd>3 of 3 times</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">We change one character in what the page sends. It breaks and shows a database error.</p>
+                <dl class="facts"><div><dt>Before</dt><dd>Page loads normally</dd></div><div><dt>After</dt><dd class="bad">Database error shown</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">That error means what a visitor types reaches the database directly. Anyone could read data that is not theirs.</p>
+                <dl class="facts"><div><dt>Risk</dt><dd class="bad">Customer data exposed</dd></div><div><dt>Who could do it</dt><dd>Any visitor</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">You replay it in Repeater, alternating with normal visits. Sentinel records each run, and the result never changes.</p>
+                <dl class="facts"><div><dt>Changed request</dt><dd class="bad">Broke 5 of 5 times</dd></div><div><dt>Normal request</dt><dd class="good">Fine 5 of 5 times</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">A completely different kind of test is run. It reaches the same conclusion.</p>
+                <dl class="facts"><div><dt>First test</dt><dd>Database error</dd></div><div><dt>Second test</dt><dd>Results changed as predicted</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">Innocent causes are ruled out, by Sentinel where it can test them and by you where it cannot. Each answer says who gave it.</p>
+                <dl class="facts"><div><dt>Firewall blocking us</dt><dd class="good">Ruled out</dd></div><div><dt>Too many visits</dt><dd class="good">Ruled out</dd></div><div><dt>Any odd input breaks it</dt><dd class="good">Ruled out</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">Every step is saved with the issue, so nothing has to be taken on trust.</p>
+                <dl class="facts"><div><dt>Saved</dt><dd>Every test and its result</dd></div><div><dt>Linked to</dt><dd>The check that used it</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">Certainty comes with reasons, never with an unexplained score.</p>
+                <dl class="facts"><div><dt>Two tests agree</dt><dd class="good">Yes</dd></div><div><dt>Innocent causes left</dt><dd class="good">None</dd></div><div><dt>Certainty</dt><dd>High</dd></div></dl>
+              </div>
+              <div class="ev" data-ev aria-hidden="true">
+                <p class="ev-a">The issue comes with exact steps, so your developers can see it for themselves. All nine checks are answered, so it is reported as proven.</p>
+                <dl class="facts"><div><dt>Steps to reproduce</dt><dd>Included</dd></div><div><dt>Status</dt><dd class="good">Proven</dd></div></dl>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="container gate-after reveal">
+      <ul class="legend" aria-label="What each status means">
+        <li><i class="ph-fill ph-seal-check smark" aria-hidden="true"></i><span><b>Proven</b> passed every check</span></li>
+        <li><i class="ph-fill ph-circle-half smark" aria-hidden="true"></i><span><b>Likely</b> one check still open</span></li>
+        <li><i class="ph ph-circle-dashed smark" aria-hidden="true"></i><span><b>Unproven</b> kept for review, never reported as fact</span></li>
+      </ul>
+      <aside class="held" aria-label="Example of an issue that did not pass">
+        <i class="ph ph-circle-dashed smark" aria-hidden="true"></i>
+        <div>
+          <h3>When a check fails, we say so.</h3>
+          <p>A search box echoed our test back, but in a way a browser would never run. An innocent explanation remained, so it stayed Unproven, with the evidence kept for your team.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Accuracy -->
+  <section class="section" id="precision" aria-labelledby="precision-title">
+    <div class="container">
+      <div class="zero-grid reveal">
+        <p class="zero" aria-hidden="true">0</p>
+        <div class="zero-copy">
+          <h2 id="precision-title"><span class="sr-only">Zero </span>false alarms on our safe test apps.</h2>
+          <p>Every check is tried on a deliberately broken app and on a safe one. It must catch the first and stay silent on the second.</p>
+        </div>
+      </div>
+
+      <div class="ledger reveal" role="list" aria-label="What each check must get right">
+        <div class="lrow" role="listitem">
+          <p class="lname">Missing browser protections</p>
+          <p class="lrule">Flagged only on real web pages. Never on data feeds, redirects or error pages.</p>
+        </div>
+        <div class="lrow" role="listitem">
+          <p class="lname">Script injection</p>
+          <p class="lrule">Counted only when the test comes back exactly as sent, in a place a browser would run it.</p>
+        </div>
+        <div class="lrow" role="listitem">
+          <p class="lname">Database injection</p>
+          <p class="lrule">Needs a new error, a real delay or a real change in results. A matching keyword is never enough.</p>
+        </div>
+        <div class="lrow" role="listitem">
+          <p class="lname">Full runs</p>
+          <p class="lrule">The real checks, run start to finish against live test apps, safe and unsafe.</p>
+        </div>
+      </div>
+      <p class="tests reveal">No new check ships without tests for both cases.</p>
+    </div>
+  </section>
+
+  <!-- Workflow: horizontal pan -->
+  <section class="pan" id="platform" aria-labelledby="platform-title">
+    <div class="pan-seq" data-progress="pan">
+      <div class="pan-pin">
+        <div class="pan-track">
+          <svg class="pan-line" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="1" x2="100" y2="1" pathLength="1"/></svg>
+          <div class="panel panel--intro">
+            <h2 class="h2" id="platform-title">From first test to fixed.</h2>
+            <p class="lead">Everything about an issue stays in one place, from the first test to the final report.</p>
+          </div>
+          <div class="panel panel--col">
+            <h3 class="word">Connect</h3>
+            <div class="node"><span>shop.example added</span></div>
+            <p class="verb">Add your app and choose exactly what Sentinel may touch.</p>
+            <ul class="caps"><li>Websites</li><li>APIs</li><li>Logged-in areas</li><li>Approved systems only</li></ul>
+          </div>
+          <div class="panel panel--wide">
+            <h3 class="word">Test</h3>
+            <div class="node"><span>Testing in progress</span></div>
+            <p class="verb">Sentinel probes for real weaknesses, the way an attacker would.</p>
+            <ul class="caps"><li>Database injection</li><li>Script injection</li><li>File access</li><li>Security settings</li><li>Logins and sessions</li></ul>
+          </div>
+          <div class="panel panel--col">
+            <h3 class="word">Prove</h3>
+            <div class="node"><span>Issue proven</span></div>
+            <p class="verb">Only issues with all nine checks answered are reported as proven. Sentinel says which answers came from you.</p>
+            <ul class="caps"><li>Evidence kept</li><li>Severity and certainty</li><li>Steps to reproduce</li></ul>
+          </div>
+          <div class="panel panel--shot">
+            <h3 class="word">Share</h3>
+            <div class="node"><span>Report ready</span></div>
+            <figure class="shot-fig-gap">
+              <div class="shot">
+                <img src="assets/app-overview.png" width="2880" height="1800" loading="lazy"
+                     alt="A Sentinel project page showing five steps, scope, capture, test, decide and report, with the next step highlighted.">
+              </div>
+              <figcaption>Every project shows what is done and what needs you next.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety -->
+  <section class="section" id="scope" aria-labelledby="scope-title">
+    <div class="container scope">
+      <div class="reveal">
+        <h2 class="h2" id="scope-title">Only tests what you approve.</h2>
+        <p class="lead">Every test is checked against your approved list before it is sent. Anything else is skipped and logged.</p>
+      </div>
+      <div class="rules reveal" role="group" aria-label="Example approved list and test run summary">
+        <div class="rules-top"><span>Approved list</span><span class="tag">Example</span></div>
+        <div class="rule"><span class="act"><i class="ph ph-check" aria-hidden="true"></i>Allowed</span><span class="val">shop.example and its subdomains</span></div>
+        <div class="rule"><span class="act"><i class="ph ph-check" aria-hidden="true"></i>Allowed</span><span class="val">The shop's public API</span></div>
+        <div class="rule"><span class="act ex"><i class="ph ph-prohibit" aria-hidden="true"></i>Off-limits</span><span class="val">payments.shop.example</span></div>
+        <div class="rule"><span class="act ex"><i class="ph ph-prohibit" aria-hidden="true"></i>Off-limits</span><span class="val">The sign-out page</span></div>
+        <div class="runlog">
+          <div class="row"><span>Tests planned</span><span>640</span></div>
+          <div class="row"><span>Sent to approved systems</span><b>626</b></div>
+          <div class="row"><span>Skipped, off-limits</span><b>14</b></div>
+          <div class="row"><span>Sent anywhere else</span><span class="zero-sent">0</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works with -->
+  <section class="protos" aria-labelledby="proto-title">
+    <h2 class="sr-only" id="proto-title">Works with</h2>
+    <div class="container protos-row">
+      <ul>
+        <li><i class="ph-fill ph-hexagon" aria-hidden="true"></i>Websites</li><li><i class="ph-fill ph-hexagon" aria-hidden="true"></i>Web APIs</li><li><i class="ph-fill ph-hexagon" aria-hidden="true"></i>Single-page apps</li><li><i class="ph-fill ph-hexagon" aria-hidden="true"></i>Mobile app backends</li><li><i class="ph-fill ph-hexagon" aria-hidden="true"></i>Logged-in areas</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing" id="get-started" aria-labelledby="closing-title">
+    <canvas class="lattice" data-lattice="closing" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="reveal">
+        <h2 class="h2" id="closing-title">See what is really at risk.</h2>
+        <p>Start with one app. Sentinel only tests systems you own or have permission to test.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-acc" href="#verification">See how it works<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="tlink" href="#scope">How we keep testing safe<i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="#top" aria-label="Sentinel home">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4A25.39 25.39 0 0 1 24 44A25.39 25.39 0 0 1 24 4Z" fill="none" stroke="currentColor" stroke-width="3.4"/><circle class="core" cx="24" cy="24" r="4"/></svg>
+        Sentinel
+      </a>
+      <p>Security testing that only reports what it can prove.</p>
+    </div>
+    <div>
+      <h2>Product</h2>
+      <ul>
+        <li><a href="#verification">How it works</a></li>
+        <li><a href="#precision">Accuracy</a></li>
+        <li><a href="#platform">Workflow</a></li>
+        <li><a href="#scope">Safety</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get started</h2>
+      <ul>
+                <li><a href="#scope">How we keep testing safe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Responsibility</h2>
+      <ul>
+        <li><a href="#get-started">Responsible use</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

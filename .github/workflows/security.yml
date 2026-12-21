@@ -1,0 +1,93 @@
+name: Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly catch-up even when nothing moves.
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secrets (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: a secret removed last month is still a secret
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  supply-chain:
+    name: Dependencies and files (Trivy)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy filesystem scan (deps + IaC + secrets layer 2)
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: fs
+          scan-ref: .
+          format: sarif
+          output: trivy.sarif
+          severity: HIGH,CRITICAL
+          # Report on the dashboard instead of failing the pipeline: the
+          # advisory picture is reviewed, not silently dropped.
+          exit-code: '0'
+          ignore-unfixed: true
+          skip-dirs: node_modules,ui/node_modules,target,src-tauri/target,site,_backup_before_sync
+      - name: Save the Trivy report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-sarif
+          path: trivy.sarif
+
+  sentinel:
+    name: Sentinel code review
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: sentinel-review-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - name: Build the Sentinel CLI (release)
+        run: cargo build --release --bin sentinel
+      - name: Sentinel code review (SARIF)
+        continue-on-error: true
+        run: |
+          ./target/release/sentinel code . --format sarif --output sentinel-code.sarif
+      - name: Save the Sentinel review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sentinel-code-sarif
+          path: sentinel-code.sarif
+
+  # DAST against a deployed staging target is run manually, not on every
+  # push — it needs a reachable, authorized target.
+  dast:
+    name: Sentinel DAST (manual)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build the Sentinel CLI (release)
+        run: cargo build --release --bin sentinel
+      - name: Passive scan of the repository pages
+        run: |
+          python3 -m http.server 8901 --directory docs &
+          sleep 1
+          ./target/release/sentinel scan \
+            --target http://127.0.0.1:8901/08-sentinel-vs-burp-zap.md \
+            --passive-only --format text | tee scan-out.txt
+          test -s scan-out.txt

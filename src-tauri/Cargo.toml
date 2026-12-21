@@ -1,0 +1,25 @@
+[package]
+name = "sentinel-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Sentinel desktop GUI (Tauri) over the sentinel engine"
+license = "Apache-2.0"
+repository = "https://github.com/Mokads-707/The-Public-Sentinel"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = "0.4"
+base64 = "0.22"
+tokio = { version = "1", features = ["sync", "time"] }
+url = "2"
+sentinel = { path = ".." }
+
+[profile.release]
+strip = true
+lto = true

@@ -1,0 +1,23 @@
+# Gitleaks configuration for Sentinel's own repository.
+#
+# The default rules are extended, not replaced. The allowlisted paths are the
+# scanner's own detection source, its methodology tables, and test fixtures
+# that deliberately contain token-shaped strings — the same exclusions the
+# engine itself documents in `.sentinelignore`.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Sentinel's own detection source, methodology tables and test fixtures"
+paths = [
+  '''src/codereview\.rs''',
+  '''src/codereview/''',
+  '''src/secrets\.rs''',
+  '''src/scanner/rules/''',
+  '''src/scanner/passive/''',
+  '''methodology/''',
+  '''smoke\.ps1''',
+  '''test-target\.js''',
+  '''tests/''',
+  '''\.sentinelignore''',
+]
